@@ -1,0 +1,5 @@
+FROM gcr.io/distroless/static-debian12
+LABEL org.opencontainers.image.source=https://github.com/deviavir/guard
+ADD bin/guard-linux-amd64 /guard
+USER 65534
+ENTRYPOINT ["/guard"]
