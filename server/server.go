@@ -38,7 +38,6 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/spf13/pflag"
 	"gomodules.xyz/signals"
-	"gomodules.xyz/x/ntp"
 	v "gomodules.xyz/x/version"
 	"k8s.io/klog/v2"
 	"kmodules.xyz/client-go/meta"
@@ -90,7 +89,7 @@ func (s Server) ListenAndServe() {
 		ticker := time.NewTicker(s.AuthRecommendedOptions.NTP.Interval)
 		go func() {
 			for range ticker.C {
-				if err := ntp.CheckSkewFromServer(s.AuthRecommendedOptions.NTP.NTPServer, s.AuthRecommendedOptions.NTP.MaxClodkSkew); err != nil {
+				if err := s.AuthRecommendedOptions.NTP.CheckClockSkew(); err != nil {
 					klog.Fatal(err)
 				}
 			}
